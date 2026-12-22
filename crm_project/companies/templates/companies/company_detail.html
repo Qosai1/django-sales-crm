@@ -1,179 +1,175 @@
-{% extends "base.html" %}
-{% load static %}
 
-{% block title %}Companies{% endblock %}
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block title %}{% trans "Company Details" %}{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'companies/style.css' %}">
 {% endblock %}
 
 {% block content %}
-    <div class="container company-detail-page">
+<div class="container company-detail-page">
 
-        <a href="{% url 'company_list' %}" class="company-back-link">
-            ← All companies
-        </a>
+    <a href="{% url 'company_list' %}" class="company-back-link">
+        ← {% trans "All companies" %}
+    </a>
 
-        <div class="company-profile-header">
-            <div class="company-profile-identity">
-                <div class="company-avatar">
-                    {{ company.name|slice:":2"|upper }}
-                </div>
-
-                <div>
-                    <h1>{{ company.name }}</h1>
-                    <p>
-                        {{ company.industry|default:"-" }}
-
-                        · {{ company.city|default:"-" }}
-
-
-                    </p>
-                </div>
+    <div class="company-profile-header">
+        <div class="company-profile-identity">
+            <div class="company-avatar">
+                {{ company.name|slice:":2"|upper }}
             </div>
 
-            <div class="company-profile-actions">
-                <a href="{% url 'contact_create' %}" class="detail-action-btn">
-                    ＋ New contact
-                </a>
-
-                <a href="{% url 'deal_create' %}?company={{ company.id }}" class="detail-action-btn">
-                    ＋ New deal
-                </a>
-
-                <a href="{% url 'company_edit' company.id %}" class="detail-action-btn">
-                    Edit
-                </a>
-
+            <div>
+                <h1>{{ company.name }}</h1>
+                <p>
+                    {{ company.industry|default:"-" }}
+                    · {{ company.city|default:"-" }}
+                </p>
             </div>
         </div>
 
-        <div class="company-detail-layout">
+        <div class="company-profile-actions">
+            <a href="{% url 'contact_create' %}" class="detail-action-btn">
+                ＋ {% trans "New contact" %}
+            </a>
 
-            <main class="company-detail-main">
+            <a href="{% url 'deal_create' %}?company={{ company.id }}" class="detail-action-btn">
+                ＋ {% trans "New deal" %}
+            </a>
 
-                <section class="company-stats-grid">
-                    <div class="company-stat-card">
-                        <span>Contacts</span>
-                        <strong>{{ company.contacts.count|default:0 }}</strong>
-                    </div>
-
-                    <div class="company-stat-card">
-                        <span>Open deals</span>
-                        <strong>{{ open_deals_count|default:0 }}</strong>
-                    </div>
-
-                    <div class="company-stat-card">
-                        <span>Open value</span>
-                        <strong>${{ open_deals_value|default:0 }}</strong>
-                    </div>
-
-                    <div class="company-stat-card">
-                        <span>Won value</span>
-                        <strong>${{ won_deals_value|default:0 }}</strong>
-                    </div>
-                </section>
-
-                <section class="company-detail-panel">
-                    <h2>
-                        Contacts
-                        <span>{{ company.contacts.count|default:0  }}</span>
-                    </h2>
-
-                    {% for contact in company.contacts.all %}
-                    <div class="company-contact-row">
-                        <div>
-                            <strong>
-                                <a href="{% url 'contact_detail' contact.id %}" class="contact-name-link">
-                                    {{ contact.name|default:"-" }}
-                                </a>
-                            </strong>
-                            <small>{{ contact.email|default:"-" }}</small>
-                        </div>
-
-                        <span>
-                            {{ contact.job_title|default:"-" }}
-                        </span>
-                    </div>
-                    {% empty %}
-                    <p class="company-empty-state">
-                        No contacts associated with this company yet.
-                    </p>
-                    {% endfor %}
-                </section>
-
-                <section class="company-detail-panel">
-                    <h2>Deals <span>{{ deals|length }}</span></h2>
-
-                    {% for deal in deals %}
-                    <div class="company-contact-row">
-                        <div>
-                            <a href="{% url 'deal_detail' deal.id %}" class="contact-name-link">
-                                {{ deal.title }}
-                            </a>
-                            <small>Value: ${{ deal.value }}</small>
-                        </div>
-
-                        <span>{{ deal.get_stage_display }}</span>
-                    </div>
-                    {% empty %}
-                    <p class="company-empty-state">
-                        No deals associated with this company yet.
-                    </p>
-                    {% endfor %}
-                </section>
-
-            </main>
-
-            <aside class="company-detail-sidebar">
-
-                <section class="company-detail-panel">
-                    <h2>Details</h2>
-
-                    <div class="company-info-row">
-                        <span>Industry</span>
-                        <strong>{{ company.industry|default:"—" }}</strong>
-                    </div>
-
-                    <div class="company-info-row">
-                        <span>City</span>
-                        <strong>{{ company.city|default:"—" }}</strong>
-                    </div>
-                    <div class="company-info-row">
-                        <span>Address</span>
-                        <strong>{{ company.address|default:"—" }}</strong>
-                    </div>
-
-                    <div class="company-info-row">
-                        <span>Phone</span>
-                        <strong>{{ company.phone|default:"—" }}</strong>
-                    </div>
-
-                    <div class="company-info-row">
-                        <span>Email</span>
-                        <strong>
-
-                            <a href="mailto:{{ contact.email }}">
-                                {{ company.email|default:"-" }}
-                            </a>
-
-                        </strong>
-                    </div>
-
-                    <div class="company-info-row">
-                        <span>Website</span>
-                        <strong>
-
-                            <a href="{{ company.website }}" target="_blank" rel="noopener noreferrer">
-                                {{ company.website|default:"-" }}
-                            </a>
-
-                        </strong>
-                    </div>
-
-                </section>
-            </aside>
+            <a href="{% url 'company_edit' company.id %}" class="detail-action-btn">
+                {% trans "Edit" %}
+            </a>
         </div>
     </div>
 
-    {% endblock %}
+    <div class="company-detail-layout">
+
+        <main class="company-detail-main">
+
+            <section class="company-stats-grid">
+                <div class="company-stat-card">
+                    <span>{% trans "Contacts" %}</span>
+                    <strong>{{ company.contacts.count|default:0 }}</strong>
+                </div>
+
+                <div class="company-stat-card">
+                    <span>{% trans "Open deals" %}</span>
+                    <strong>{{ open_deals_count|default:0 }}</strong>
+                </div>
+
+                <div class="company-stat-card">
+                    <span>{% trans "Open value" %}</span>
+                    <strong>${{ open_deals_value|default:0 }}</strong>
+                </div>
+
+                <div class="company-stat-card">
+                    <span>{% trans "Won value" %}</span>
+                    <strong>${{ won_deals_value|default:0 }}</strong>
+                </div>
+            </section>
+
+            <section class="company-detail-panel">
+                <h2>
+                    {% trans "Contacts" %}
+                    <span>{{ company.contacts.count|default:0 }}</span>
+                </h2>
+
+                {% for contact in company.contacts.all %}
+                <div class="company-contact-row">
+                    <div>
+                        <strong>
+                            <a href="{% url 'contact_detail' contact.id %}" class="contact-name-link">
+                                {{ contact.name|default:"-" }}
+                            </a>
+                        </strong>
+                        <small>{{ contact.email|default:"-" }}</small>
+                    </div>
+
+                    <span>
+                        {{ contact.job_title|default:"-" }}
+                    </span>
+                </div>
+                {% empty %}
+                <p class="company-empty-state">
+                    {% trans "No contacts associated with this company yet." %}
+                </p>
+                {% endfor %}
+            </section>
+
+            <section class="company-detail-panel">
+                <h2>
+                    {% trans "Deals" %}
+                    <span>{{ deals|length }}</span>
+                </h2>
+
+                {% for deal in deals %}
+                <div class="company-contact-row">
+                    <div>
+                        <a href="{% url 'deal_detail' deal.id %}" class="contact-name-link">
+                            {{ deal.title }}
+                        </a>
+                        <small>{% trans "Value" %}: ${{ deal.value }}</small>
+                    </div>
+
+                    <span>{{ deal.get_stage_display }}</span>
+                </div>
+                {% empty %}
+                <p class="company-empty-state">
+                    {% trans "No deals associated with this company yet." %}
+                </p>
+                {% endfor %}
+            </section>
+
+        </main>
+
+        <aside class="company-detail-sidebar">
+
+            <section class="company-detail-panel">
+                <h2>{% trans "Details" %}</h2>
+
+                <div class="company-info-row">
+                    <span>{% trans "Industry" %}</span>
+                    <strong>{{ company.industry|default:"—" }}</strong>
+                </div>
+
+                <div class="company-info-row">
+                    <span>{% trans "City" %}</span>
+                    <strong>{{ company.city|default:"—" }}</strong>
+                </div>
+
+                <div class="company-info-row">
+                    <span>{% trans "Address" %}</span>
+                    <strong>{{ company.address|default:"—" }}</strong>
+                </div>
+
+                <div class="company-info-row">
+                    <span>{% trans "Phone" %}</span>
+                    <strong>{{ company.phone|default:"—" }}</strong>
+                </div>
+
+                <div class="company-info-row">
+                    <span>{% trans "Email" %}</span>
+                    <strong>
+                        <a href="mailto:{{ company.email }}">
+                            {{ company.email|default:"-" }}
+                        </a>
+                    </strong>
+                </div>
+
+                <div class="company-info-row">
+                    <span>{% trans "Website" %}</span>
+                    <strong>
+                        <a href="{{ company.website }}" target="_blank" rel="noopener noreferrer">
+                            {{ company.website|default:"-" }}
+                        </a>
+                    </strong>
+                </div>
+
+            </section>
+        </aside>
+    </div>
+</div>
+{% endblock %}

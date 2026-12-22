@@ -1,8 +1,8 @@
 
 {% extends "base.html" %}
-{% load static %}
+{% load static i18n %}
 
-{% block title %}Companies{% endblock %}
+{% block title %}{% trans "Companies" %}{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'companies/style.css' %}">
@@ -13,36 +13,36 @@
 <div class="container">
 
     <div class="page-header">
-    <h1>Companies</h1>
+        <h1>{% trans "Companies" %}</h1>
 
-    <div class="header-actions">
-        <form method="GET" action="{% url 'company_list' %}" class="search-form">
-            <input
-                type="search"
-                name="q"
-                placeholder="Search companies..."
-                value="{{ request.GET.q|default:'' }}"
-            >
-        </form>
+        <div class="header-actions">
+            <form method="GET" action="{% url 'company_list' %}" class="search-form">
+                <input
+                    type="search"
+                    name="q"
+                    placeholder="{% trans 'Search companies...' %}"
+                    value="{{ request.GET.q|default:'' }}"
+                >
+            </form>
 
-        <a href="{% url 'addcompany' %}" class="btn-primary">
-            + Add Company
-        </a>
+            <a href="{% url 'addcompany' %}" class="btn-primary">
+                + {% trans "Add Company" %}
+            </a>
+        </div>
     </div>
-</div>
 
     <div class="table-card">
         {% if companies %}
             <table class="companies-table">
                 <thead>
                     <tr>
-                        <th>Company Name</th>
-                        <th>Industry</th>
-                        <th>City</th>
-                        <th>Phone</th>
-                        <th>Email</th>
-                        <th>Contacts</th>
-                        <th>Deals</th>
+                        <th>{% trans "Company Name" %}</th>
+                        <th>{% trans "Industry" %}</th>
+                        <th>{% trans "City" %}</th>
+                        <th>{% trans "Phone" %}</th>
+                        <th>{% trans "Email" %}</th>
+                        <th>{% trans "Contacts" %}</th>
+                        <th>{% trans "Deals" %}</th>
                     </tr>
                 </thead>
 
@@ -67,8 +67,8 @@
             </table>
         {% else %}
             <div class="empty-message">
-                <p>No companies found.</p>
-                <p>Add your first company to get started.</p>
+                <p>{% trans "No companies found." %}</p>
+                <p>{% trans "Add your first company to get started." %}</p>
             </div>
         {% endif %}
     </div>

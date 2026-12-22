@@ -1,7 +1,8 @@
-{% extends "base.html" %}
-{% load static %}
 
-{% block title %}Companies{% endblock %}
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block title %}{% trans "Deals" %}{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'deals/style.css' %}">
@@ -11,12 +12,11 @@
     <div class="container deal-details-page">
 
         <div class="deal-page-heading">
-            <h1>Deals</h1>
-
+            <h1>{% trans "Deals" %}</h1>
         </div>
 
-        <a href=" {% url 'deal_list' %}" class="deal-back-link">
-            ← All deals
+        <a href="{% url 'deal_list' %}" class="deal-back-link">
+            ← {% trans "All deals" %}
         </a>
 
         <div class="deal-details-header">
@@ -36,17 +36,16 @@
 
             <div class="deal-header-actions">
                 <a href="{% url 'deal_create' %}" class="deal-action-button">
-                    ＋ New deal
+                    ＋ {% trans "New deal" %}
                 </a>
-                    <a href=" {% url 'task_create' %}?deal={{ deal.id }}" class="deal-action-button">
-                    ＋ New task
+
+                <a href="{% url 'task_create' %}?deal={{ deal.id }}" class="deal-action-button">
+                    ＋ {% trans "New task" %}
                 </a>
 
                 <a href="{% url 'deal_edit' deal.pk %}" class="deal-action-button">
-                    Edit
+                    {% trans "Edit" %}
                 </a>
-
-
             </div>
         </div>
 
@@ -56,32 +55,31 @@
 
                 <section class="deal-metrics-grid">
                     <div class="deal-metric-card">
-                        <span>Stage</span>
+                        <span>{% trans "Stage" %}</span>
                         <strong>{{ deal.get_stage_display }}</strong>
                     </div>
 
                     <div class="deal-metric-card">
-                        <span>Value</span>
+                        <span>{% trans "Value" %}</span>
                         <strong>${{ deal.value }}</strong>
                     </div>
 
                     <div class="deal-metric-card">
-                        <span>Expected close</span>
+                        <span>{% trans "Expected close" %}</span>
                         <strong>
                             {{ deal.expected_close_date|date:"M d"|default:"—" }}
                         </strong>
                     </div>
 
                     <div class="deal-metric-card">
-                        <span>Open tasks</span>
+                        <span>{% trans "Open tasks" %}</span>
                         <strong>{{ open_tasks_count }}</strong>
                     </div>
                 </section>
 
-
                 <section class="deal-detail-panel">
                     <h3>
-                        Tasks
+                        {% trans "Tasks" %}
                         <span>{{ tasks|length }}</span>
                     </h3>
 
@@ -90,26 +88,28 @@
                         {% for task in tasks %}
                         <div class="deal-task-row">
                             <div class="deal-task-info">
-                                <strong><a href="{% url 'task_detail' task.id %}" class="deal-related-row">
+                                <strong>
+                                    <a href="{% url 'task_detail' task.id %}" class="deal-related-row">
                                         {{ task.title }}
-                                    </a></strong>
+                                    </a>
+                                </strong>
 
                                 <p>
-                                    Priority: {{ task.get_priority_display }}
+                                    {% trans "Priority" %}: {{ task.get_priority_display }}
                                     ·
                                     {% if task.due_date %}
-                                    Due: {{ task.due_date|date:"M d, Y" }}
+                                    {% trans "Due" %}: {{ task.due_date|date:"M d, Y" }}
                                     {% else %}
-                                    No due date
+                                    {% trans "No due date" %}
                                     {% endif %}
                                 </p>
                             </div>
 
                             <div class="deal-task-status">
                                 {% if task.is_completed %}
-                                <span>Completed</span>
+                                <span>{% trans "Completed" %}</span>
                                 {% else %}
-                                <span>Open</span>
+                                <span>{% trans "Open" %}</span>
                                 {% endif %}
                             </div>
 
@@ -118,9 +118,9 @@
 
                                 <button type="submit">
                                     {% if task.is_completed %}
-                                    Reopen
+                                    {% trans "Reopen" %}
                                     {% else %}
-                                    Complete
+                                    {% trans "Complete" %}
                                     {% endif %}
                                 </button>
                             </form>
@@ -129,29 +129,28 @@
                     </div>
                     {% else %}
                     <div class="deal-empty-task">
-                        <p>No tasks associated with this deal yet.</p>
+                        <p>{% trans "No tasks associated with this deal yet." %}</p>
                     </div>
                     {% endif %}
                 </section>
 
-
                 <section class="deal-detail-panel">
-                    <h3>People and company</h3>
+                    <h3>{% trans "People and company" %}</h3>
 
                     {% if deal.company %}
                     <a href="{% url 'company_detail' deal.company.id %}" class="deal-related-row">
                         <strong>{{ deal.company.name }}</strong>
-                        <span>{{ deal.company.industry|default:"Company" }}</span>
+                        <span>{{ deal.company.industry|default:_("Company") }}</span>
                     </a>
                     {% endif %}
 
                     {% if deal.contact %}
                     <a href="{% url 'contact_detail' deal.contact.id %}" class="deal-related-row">
                         <strong>{{ deal.contact.name }}</strong>
-                        <span>{{ deal.contact.job_title|default:"Contact" }}</span>
+                        <span>{{ deal.contact.job_title|default:_("Contact") }}</span>
                     </a>
                     {% else %}
-                    <p class="deal-muted-text">No contact associated with this deal.</p>
+                    <p class="deal-muted-text">{% trans "No contact associated with this deal." %}</p>
                     {% endif %}
                 </section>
 
@@ -160,27 +159,27 @@
             <aside class="deal-details-sidebar">
 
                 <section class="deal-detail-panel deal-information-panel">
-                    <h3>Details</h3>
+                    <h3>{% trans "Details" %}</h3>
 
                     <div class="deal-information-row">
-                        <span>Stage</span>
+                        <span>{% trans "Stage" %}</span>
                         <strong>{{ deal.get_stage_display }}</strong>
                     </div>
 
                     <div class="deal-information-row">
-                        <span>Value</span>
+                        <span>{% trans "Value" %}</span>
                         <strong>{{ deal.value }}$</strong>
                     </div>
 
                     <div class="deal-information-row">
-                        <span>Expected close</span>
+                        <span>{% trans "Expected close" %}</span>
                         <strong>
                             {{ deal.expected_close_date|date:"M d, Y"|default:"—" }}
                         </strong>
                     </div>
 
                     <div class="deal-information-row">
-                        <span>Company</span>
+                        <span>{% trans "Company" %}</span>
                         <strong>
                             {% if deal.company %}
                             <a href="{% url 'company_detail' deal.company.id %}">
@@ -193,7 +192,7 @@
                     </div>
 
                     <div class="deal-information-row">
-                        <span>Contact</span>
+                        <span>{% trans "Contact" %}</span>
                         <strong>
                             {% if deal.contact %}
                             <a href="{% url 'contact_detail' deal.contact.id %}">
@@ -206,17 +205,17 @@
                     </div>
 
                     <div class="deal-information-row">
-                        <span>Assigned to</span>
+                        <span>{% trans "Assigned to" %}</span>
                         <strong>{{ deal.assigned_to|default:"—" }}</strong>
                     </div>
 
                     <div class="deal-information-row">
-                        <span>Created</span>
+                        <span>{% trans "Created" %}</span>
                         <strong>{{ deal.created_at|date:"M d, Y" }}</strong>
                     </div>
 
                     <div class="deal-information-row">
-                        <span>Last updated</span>
+                        <span>{% trans "Last updated" %}</span>
                         <strong>{{ deal.updated_at|date:"M d, Y" }}</strong>
                     </div>
                 </section>

@@ -1,12 +1,22 @@
 
-{% load static %}
+{% load static i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ LANGUAGE_CODE }}" dir="{% if LANGUAGE_CODE == 'ar' %}rtl{% else %}ltr{% endif %}">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Edit Deal</title>
+
+    <title>
+        {% if deal %}
+            {% trans "Edit Deal" %}
+        {% else %}
+            {% trans "Create New Deal" %}
+        {% endif %}
+    </title>
+
     <link rel="stylesheet" href="{% static 'deals/style.css' %}">
 </head>
 
@@ -16,14 +26,14 @@
         <div class="deal-create-header">
             <div>
                 {% if deal %}
-                    <h1>Edit Deal</h1>
+                    <h1>{% trans "Edit Deal" %}</h1>
                 {% else %}
-                    <h1>Create New Deal</h1>
+                    <h1>{% trans "Create New Deal" %}</h1>
                 {% endif %}
             </div>
 
             <a href="{% url 'deal_list' %}" class="company-back-link">
-                ← All Deals
+                ← {% trans "All Deals" %}
             </a>
         </div>
 
@@ -46,7 +56,7 @@
                                     id="{{ field.id_for_label }}"
                                     class="form-control">
 
-                                    <option value="">Select Contact Person</option>
+                                    <option value="">{% trans "Select Contact Person" %}</option>
 
                                     {% for contact in contacts %}
                                         <option
@@ -59,7 +69,7 @@
                                         </option>
                                     {% empty %}
                                         <option value="" disabled>
-                                            No contacts available
+                                            {% trans "No contacts available" %}
                                         </option>
                                     {% endfor %}
 
@@ -89,14 +99,14 @@
 
                     <a href="{% url 'deal_list' %}"
                        class="deal-create-cancel-btn">
-                        Cancel
+                        {% trans "Cancel" %}
                     </a>
 
                     <button type="submit" class="deal-create-save-btn">
                         {% if deal %}
-                            Save Changes
+                            {% trans "Save Changes" %}
                         {% else %}
-                            Save Deal
+                            {% trans "Save Deal" %}
                         {% endif %}
                     </button>
 

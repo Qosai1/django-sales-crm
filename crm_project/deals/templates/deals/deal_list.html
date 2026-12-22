@@ -1,7 +1,8 @@
-{% extends "base.html" %}
-{% load static %}
 
-{% block title %}Contacts {% endblock %}
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block title %}{% trans "Deals" %}{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'deals/style.css' %}">
@@ -12,45 +13,44 @@
 <div class="deals-page">
 
     <div class="page-header">
-    <h1>Deals</h1>
+        <h1>{% trans "Deals" %}</h1>
 
-    <div class="header-actions">
-        <form method="GET" action="{% url 'deal_list' %}" class="search-form">
-            <input
-                type="search"
-                name="q"
-                placeholder="Search deal..."
-                value="{{ request.GET.q|default:'' }}"
-            >
-        </form>
+        <div class="header-actions">
+            <form method="GET" action="{% url 'deal_list' %}" class="search-form">
+                <input
+                    type="search"
+                    id="dealSearchInput"
+                    name="q"
+                    placeholder="{% trans 'Search deal...' %}"
+                    value="{{ request.GET.q|default:'' }}"
+                >
+            </form>
 
-        <a href="{% url 'deal_create' %}" class="btn-primary">
-            + Add Deal
-        </a>
+            <a href="{% url 'deal_create' %}" class="btn-primary">
+                + {% trans "Add Deal" %}
+            </a>
+        </div>
     </div>
-</div>
-
-
 
     <div class="deals-summary">
 
         <div class="deal-summary-card">
-            <span>Total Deals</span>
+            <span>{% trans "Total Deals" %}</span>
             <h4 id="totalDealsCount">{{ deals|length }}</h4>
         </div>
 
         <div class="deal-summary-card">
-            <span>Open Deals</span>
+            <span>{% trans "Open Deals" %}</span>
             <h4 id="openDealsCount">{{ open_deals_count }}</h4>
         </div>
 
         <div class="deal-summary-card">
-            <span>Won Deals</span>
+            <span>{% trans "Won Deals" %}</span>
             <h4 id="wonDealsCount">{{ won_deals_count }}</h4>
         </div>
 
         <div class="deal-summary-card">
-            <span>Lost Deals</span>
+            <span>{% trans "Lost Deals" %}</span>
             <h4 id="lostDealsCount">{{ lost_deals_count }}</h4>
         </div>
 
@@ -76,7 +76,10 @@
 
             <div class="deal-column-body" data-stage="{{ column.code }}">
                 {% for deal in column.deals %}
-                <article class="deal-card" draggable="true" data-deal-id="{{ deal.pk }}" data-stage="{{ deal.stage }}">
+                <article class="deal-card"
+                         draggable="true"
+                         data-deal-id="{{ deal.pk }}"
+                         data-stage="{{ deal.stage }}">
 
                     <div class="deal-card-top">
                         <a href="{% url 'deal_detail' deal.id %}" class="contact-name-link">
@@ -95,38 +98,42 @@
                     <div class="deal-card-footer">
 
                         <span>
-
                             {{ deal.contact.name }}
-
                         </span>
 
                         <span>
                             {% if deal.expected_close_date %}
-                            {{ deal.expected_close_date|date:"M d, Y" }}
+                                {{ deal.expected_close_date|date:"M d, Y" }}
                             {% else %}
-                            No date
+                                {% trans "No date" %}
                             {% endif %}
                         </span>
 
                         <div class="deal-stage-select">
-                            <label for="deal-stage-{{ deal.pk }}">Stage</label>
+                            <label for="deal-stage-{{ deal.pk }}">
+                                {% trans "Stage" %}
+                            </label>
 
-                            <select id="deal-stage-{{ deal.pk }}" class="deal-stage-dropdown"
-                                data-deal-id="{{ deal.pk }}" data-stage="{{ deal.stage }}">
+                            <select
+                                id="deal-stage-{{ deal.pk }}"
+                                class="deal-stage-dropdown"
+                                data-deal-id="{{ deal.pk }}"
+                                data-stage="{{ deal.stage }}">
+
                                 {% for stage_code, stage_label in stages %}
-                                <option value="{{ stage_code }}" {% if deal.stage == stage_code %}selected{% endif %}>
+                                <option value="{{ stage_code }}"
+                                    {% if deal.stage == stage_code %}selected{% endif %}>
                                     {{ stage_label }}
                                 </option>
                                 {% endfor %}
+
                             </select>
                         </div>
 
-
                         <div class="deal-card-actions">
                             <a href="{% url 'deal_edit' deal.pk %}" class="deal-edit-btn">
-                                Edit
+                                {% trans "Edit" %}
                             </a>
-
                         </div>
 
                     </div>
@@ -135,7 +142,7 @@
 
                 {% empty %}
                 <p class="deals-empty">
-                    No deals in this stage
+                    {% trans "No deals in this stage" %}
                 </p>
                 {% endfor %}
 
@@ -148,13 +155,22 @@
 
 </div>
 
-
+{% trans "No deals in this stage" as no_deals_message %}
+{% trans "Could not update deal stage" as update_error_message %}
+{% trans "Update failed" as update_failed_message %}
+{% trans "Failed to update deal stage. Please try again." as update_alert_message %}
+{% trans "Failed to update the deal stage. Please try again." as update_dropdown_alert_message %}
 
 <script>
+    const noDealsMessage = "{{ no_deals_message|escapejs }}";
+    const updateErrorMessage = "{{ update_error_message|escapejs }}";
+    const updateFailedMessage = "{{ update_failed_message|escapejs }}";
+    const updateAlertMessage = "{{ update_alert_message|escapejs }}";
+    const updateDropdownAlertMessage = "{{ update_dropdown_alert_message|escapejs }}";
+
     const dealCards = document.querySelectorAll('.deal-card');
     const dealColumns = document.querySelectorAll('.deal-column-body');
 
-    // Get CSRF token from Django's cookie
     function getCSRFToken() {
         const cookie = document.cookie
             .split('; ')
@@ -163,7 +179,6 @@
         return cookie ? cookie.split('=')[1] : '';
     }
 
-    // Make deal cards draggable
     dealCards.forEach(card => {
         card.addEventListener('dragstart', function (event) {
             event.dataTransfer.setData(
@@ -179,7 +194,6 @@
         });
     });
 
-    // Allow dropping deals into columns
     dealColumns.forEach(column => {
         column.addEventListener('dragover', function (event) {
             event.preventDefault();
@@ -207,22 +221,18 @@
             const oldStage = card.dataset.stage;
             const newStage = this.dataset.stage;
 
-            // Do nothing if the deal is dropped in its current stage
             if (!oldColumn || oldStage === newStage) return;
 
             const oldEmptyMessage = oldColumn.querySelector('.deals-empty');
             const newEmptyMessage = this.querySelector('.deals-empty');
 
-            // Save original position in case the request fails
             const originalNextSibling = card.nextElementSibling;
 
-            // Move card immediately in the UI
             if (newEmptyMessage) newEmptyMessage.remove();
             this.appendChild(card);
 
             card.dataset.stage = newStage;
 
-            // Update the dropdown inside the card
             const stageDropdown = card.querySelector('.deal-stage-dropdown');
 
             if (stageDropdown) {
@@ -251,20 +261,18 @@
 
                 if (!response.ok || !result.success) {
                     throw new Error(
-                        result.error || 'Could not update deal stage'
+                        result.error || updateErrorMessage
                     );
                 }
 
-                // Show empty message in the old column if needed
                 if (!oldColumn.querySelector('.deal-card')) {
                     oldColumn.innerHTML =
-                        '<p class="deals-empty">No deals in this stage</p>';
+                        `<p class="deals-empty">${noDealsMessage}</p>`;
                 }
 
             } catch (error) {
                 console.error('Stage update failed:', error);
 
-                // Restore card to its original column and position
                 if (originalNextSibling &&
                     originalNextSibling.parentElement === oldColumn) {
                     oldColumn.insertBefore(card, originalNextSibling);
@@ -279,12 +287,10 @@
                 }
 
                 updateColumnCounts();
-                alert('Failed to update deal stage. Please try again.');
+                alert(updateAlertMessage);
             }
         });
     });
-
-    // Update the deal counts displayed in column headers
 
     function updateColumnCounts() {
         const columns = document.querySelectorAll('.deal-column');
@@ -325,7 +331,6 @@
         document.getElementById('lostDealsCount').textContent = lost;
     }
 
-
     document.querySelectorAll('.deal-stage-dropdown').forEach(select => {
         select.addEventListener('change', async function () {
             const dropdown = this;
@@ -364,31 +369,27 @@
                 const result = await response.json();
 
                 if (!response.ok || !result.success) {
-                    throw new Error(result.error || 'Update failed');
+                    throw new Error(result.error || updateFailedMessage);
                 }
 
-                // Remove the empty message from the destination column
                 newColumn.querySelector('.deals-empty')?.remove();
 
-                // Move the deal immediately without refreshing
                 newColumn.appendChild(card);
 
                 card.dataset.stage = newStage;
                 dropdown.dataset.stage = newStage;
 
-                // Show empty message in the old column if needed
                 if (!oldColumn.querySelector('.deal-card')) {
                     oldColumn.innerHTML =
-                        '<p class="deals-empty">No deals in this stage</p>';
+                        `<p class="deals-empty">${noDealsMessage}</p>`;
                 }
 
-                // Update column counts and summary cards
                 updateColumnCounts();
 
             } catch (error) {
                 console.error('Stage update failed:', error);
                 dropdown.value = oldStage;
-                alert('Failed to update the deal stage. Please try again.');
+                alert(updateDropdownAlertMessage);
             } finally {
                 dropdown.disabled = false;
             }
@@ -402,7 +403,7 @@
             const searchText = this.value.trim().toLowerCase();
 
             document.querySelectorAll('.deal-card').forEach(card => {
-                const title = card.querySelector('h3')?.textContent.toLowerCase() || '';
+                const title = card.querySelector('.contact-name-link')?.textContent.toLowerCase() || '';
                 const company = card.querySelector('.deal-company')?.textContent.toLowerCase() || '';
 
                 const matches =
@@ -412,7 +413,6 @@
                 card.style.display = matches ? '' : 'none';
             });
 
-            // Update visible counts while searching
             document.querySelectorAll('.deal-column').forEach(column => {
                 const body = column.querySelector('.deal-column-body');
                 const count = column.querySelector('.deal-count');
@@ -426,7 +426,6 @@
             });
         });
     }
-
 
 </script>
 {% endblock %}

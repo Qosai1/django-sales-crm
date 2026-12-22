@@ -17,13 +17,21 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path,include
 
+from django.conf.urls.i18n import i18n_patterns
+from django.urls import path, include
+from django.contrib import admin
+
 urlpatterns = [
     path('admin/', admin.site.urls),
+
+    path('i18n/', include('django.conf.urls.i18n')),
+]
+
+urlpatterns += i18n_patterns(
     path('companies/', include('companies.urls')),
     path('contacts/', include('contacts.urls')),
     path('deals/', include('deals.urls')),
     path('tasks/', include('tasks.urls')),
     path('', include('dashboard.urls')),
     path('accounts/', include('accounts.urls')),
-
-]
+)

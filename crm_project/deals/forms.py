@@ -1,5 +1,6 @@
 
 from django import forms
+from django.utils.translation import gettext_lazy as _
 from .models import Deal
 from contacts.models import Contact
 
@@ -34,7 +35,7 @@ class DealForm(forms.ModelForm):
         widgets = {
             'title': forms.TextInput(attrs={
                 'class': 'form-control',
-                'placeholder': 'Enter deal title',
+                'placeholder': _('Enter deal title'),
             }),
             'company': forms.Select(attrs={
                 'class': 'form-control',
@@ -47,7 +48,7 @@ class DealForm(forms.ModelForm):
             }),
             'value': forms.NumberInput(attrs={
                 'class': 'form-control',
-                'placeholder': 'Enter deal value',
+                'placeholder': _('Enter deal value'),
                 'step': '0.01',
                 'min': '0',
             }),
@@ -61,11 +62,11 @@ class DealForm(forms.ModelForm):
         }
 
         labels = {
-            'title': 'Deal Name',
-            'company': 'Company',
-            'contact': 'Contact Person',
-            'assigned_to': 'Responsible Employee',
-            'value': 'Deal Value',
-            'stage': 'Deal Stage',
-            'expected_close_date': 'Expected Closing Date',
+            'title': _('Deal Name'),
+            'company': _('Company'),
+            'contact': _('Contact Person'),
+            'assigned_to': _('Responsible Employee'),
+            'value': _('Deal Value'),
+            'stage': _('Deal Stage'),
+            'expected_close_date': _('Expected Closing Date'),
         }

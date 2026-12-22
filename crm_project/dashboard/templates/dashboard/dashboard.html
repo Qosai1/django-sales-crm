@@ -1,8 +1,8 @@
 
 {% extends "base.html" %}
-{% load static %}
+{% load static i18n %}
 
-{% block title %}Dashboard{% endblock %}
+{% block title %}{% trans "Dashboard" %}{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'dashboard/dashboard.css' %}">
@@ -12,12 +12,11 @@
 <div class="dashboard-page">
 
     <div class="container"></div>
+
     <div class="page-header">
-        <h1>Dashboard</h1>
-    </div>
+        <h1>{% trans "Dashboard" %}</h1>
     </div>
 
-    <!-- Statistics Cards -->
     <div class="dashboard-stats">
 
         <div class="stat-card">
@@ -25,7 +24,7 @@
                 <i data-lucide="building-2"></i>
             </div>
             <div class="stat-info">
-                <p>Total Companies</p>
+                <p>{% trans "Total Companies" %}</p>
                 <h2>{{ companies_count }}</h2>
             </div>
         </div>
@@ -35,7 +34,7 @@
                 <i data-lucide="users"></i>
             </div>
             <div class="stat-info">
-                <p>Total Contacts</p>
+                <p>{% trans "Total Contacts" %}</p>
                 <h2>{{ contacts_count }}</h2>
             </div>
         </div>
@@ -45,7 +44,7 @@
                 <i data-lucide="handshake"></i>
             </div>
             <div class="stat-info">
-                <p>Total Deals</p>
+                <p>{% trans "Total Deals" %}</p>
                 <h2>{{ deals_count }}</h2>
             </div>
         </div>
@@ -55,19 +54,17 @@
                 <i data-lucide="clipboard-check"></i>
             </div>
             <div class="stat-info">
-                <p>Total Tasks</p>
+                <p>{% trans "Total Tasks" %}</p>
                 <h2>{{ tasks_count }}</h2>
             </div>
         </div>
 
     </div>
 
-    <!-- Recent Items -->
     <div class="dashboard-sections">
 
-        <!-- Recent Companies -->
         <section class="dashboard-section">
-            <h2>Recent Companies</h2>
+            <h2>{% trans "Recent Companies" %}</h2>
 
             {% for company in recent_companies %}
             <div class="dashboard-row">
@@ -78,13 +75,12 @@
                 <span>{{ company.industry|default:"—" }}</span>
             </div>
             {% empty %}
-            <p class="empty-message">No companies yet.</p>
+            <p class="empty-message">{% trans "No companies yet." %}</p>
             {% endfor %}
         </section>
 
-        <!-- Recent Contacts -->
         <section class="dashboard-section">
-            <h2>Recent Contacts</h2>
+            <h2>{% trans "Recent Contacts" %}</h2>
 
             {% for contact in recent_contacts %}
             <div class="dashboard-row">
@@ -95,13 +91,12 @@
                 <span>{{ contact.email|default:"—" }}</span>
             </div>
             {% empty %}
-            <p class="empty-message">No contacts yet.</p>
+            <p class="empty-message">{% trans "No contacts yet." %}</p>
             {% endfor %}
         </section>
 
-        <!-- Recent Deals -->
         <section class="dashboard-section">
-            <h2>Recent Deals</h2>
+            <h2>{% trans "Recent Deals" %}</h2>
 
             {% for deal in recent_deals %}
             <div class="dashboard-row">
@@ -112,13 +107,12 @@
                 <span>{{ deal.get_stage_display }}</span>
             </div>
             {% empty %}
-            <p class="empty-message">No deals yet.</p>
+            <p class="empty-message">{% trans "No deals yet." %}</p>
             {% endfor %}
         </section>
 
-        <!-- Recent Tasks -->
         <section class="dashboard-section">
-            <h2>Recent Tasks</h2>
+            <h2>{% trans "Recent Tasks" %}</h2>
 
             {% for task in recent_tasks %}
             <div class="dashboard-row">
@@ -128,20 +122,19 @@
 
                 <span>
                     {% if task.is_completed %}
-                        Completed
+                        {% trans "Completed" %}
                     {% else %}
-                        Pending
+                        {% trans "Pending" %}
                     {% endif %}
                 </span>
             </div>
             {% empty %}
-            <p class="empty-message">No tasks yet.</p>
+            <p class="empty-message">{% trans "No tasks yet." %}</p>
             {% endfor %}
         </section>
 
-        <!-- Deals by Stage -->
         <section class="dashboard-section deals-by-stage">
-            <h2>Deals by Stage</h2>
+            <h2>{% trans "Deals by Stage" %}</h2>
 
             {% for item in deals_by_stage %}
             <div class="stage-row">
@@ -149,7 +142,7 @@
                     <span>{{ item.stage|title }}</span>
 
                     <span class="stage-details">
-                        {{ item.total }} deals ·
+                        {{ item.total }} {% trans "deals" %} ·
                         {{ item.total_value|default:0 }} $
                     </span>
                 </div>
@@ -163,14 +156,15 @@
                 </div>
             </div>
             {% empty %}
-            <p class="empty-message">No deals yet.</p>
+            <p class="empty-message">{% trans "No deals yet." %}</p>
             {% endfor %}
         </section>
 
-        <!-- Upcoming Tasks -->
         <section class="upcoming-tasks-card">
 
-            <h2 class="upcoming-tasks-title">Upcoming tasks</h2>
+            <h2 class="upcoming-tasks-title">
+                {% trans "Upcoming tasks" %}
+            </h2>
 
             <div class="upcoming-tasks-list">
                 {% for task in upcoming_tasks %}
@@ -190,7 +184,7 @@
                                 class="upcoming-task-checkbox"
                                 {% if task.is_completed %}checked{% endif %}
                                 onchange="this.form.submit()"
-                                aria-label="Mark task as completed"
+                                aria-label="{% trans 'Mark task as completed' %}"
                             >
                         </form>
 
@@ -205,17 +199,19 @@
 
                                 {% if task.due_date %}
                                     {% if task.due_date|date:"Y-m-d" == today|date:"Y-m-d" %}
-                                        <span class="task-date-badge today">Today</span>
+                                        <span class="task-date-badge today">
+                                            {% trans "Today" %}
+                                        </span>
                                     {% elif task.due_date|date:"Y-m-d" == tomorrow|date:"Y-m-d" %}
-                                        <span class="task-date-badge tomorrow">Tomorrow</span>
+                                        <span class="task-date-badge tomorrow">
+                                            {% trans "Tomorrow" %}
+                                        </span>
                                     {% else %}
                                         <span class="task-date-badge">
                                             {{ task.due_date|date:"M d" }}
                                         </span>
                                     {% endif %}
                                 {% endif %}
-
-                                
 
                             </div>
 
@@ -238,12 +234,14 @@
                 </div>
 
                 {% empty %}
-                    <p class="empty-message">No upcoming tasks.</p>
+                    <p class="empty-message">
+                        {% trans "No upcoming tasks." %}
+                    </p>
                 {% endfor %}
             </div>
 
             <a href="{% url 'task_list' %}" class="all-tasks-link">
-                All tasks <span>→</span>
+                {% trans "All tasks" %} <span>→</span>
             </a>
 
         </section>
@@ -251,9 +249,7 @@
     </div>
 </div>
 
-
 <script>
-
 document.querySelectorAll('.stage-progress').forEach(function(bar) {
     const total = Number(bar.dataset.total);
     const dealsCount = Number(bar.dataset.dealsCount);

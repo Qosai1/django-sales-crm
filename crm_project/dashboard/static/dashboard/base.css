@@ -242,3 +242,36 @@ button:hover {
         padding: 10px;
     }
 }
+#language-select {
+    padding: 8px 32px 8px 12px;
+    font-size: 14px;
+    font-family: inherit;
+    font-weight: 500;
+    color: #333;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin: 5px;
+}
+
+#language-select:hover {
+    border-color: #697565;
+}
+
+#language-select:focus {
+    border-color: #697565;
+    box-shadow: 0 0 0 3px rgba(105, 117, 101, 0.15);
+}
+
+#language-select option {
+    padding: 10px;
+    background-color: #fff;
+    color: #333;
+}
+#language-select {
+    margin-left: 10px;
+    min-width: 110px;
+}

@@ -1,11 +1,21 @@
-{% load static %}
+
+{% load static i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ LANGUAGE_CODE }}" dir="{% if LANGUAGE_CODE == 'ar' %}rtl{% else %}ltr{% endif %}">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Add Task</title>
+
+    <title>
+        {% if task %}
+            {% trans "Edit Task" %}
+        {% else %}
+            {% trans "Add Task" %}
+        {% endif %}
+    </title>
 
     <link rel="stylesheet" href="{% static 'tasks/task_form.css' %}">
 </head>
@@ -13,12 +23,20 @@
 <body>
 
     <div class="task-form-container">
-        <h1>{% if task %}Edit Task{% else %}Add New Task{% endif %}</h1>
+
+        <h1>
+            {% if task %}
+                {% trans "Edit Task" %}
+            {% else %}
+                {% trans "Add New Task" %}
+            {% endif %}
+        </h1>
+
         <p class="task-form-subtitle">
             {% if task %}
-            Update the task details below.
+                {% trans "Update the task details below." %}
             {% else %}
-            Create a task, set its priority, and track its due date.
+                {% trans "Create a task, set its priority, and track its due date." %}
             {% endif %}
         </p>
 
@@ -28,15 +46,22 @@
             {{ form.as_p }}
 
             <div class="task-form-actions">
+
                 <button type="submit" class="task-save-btn">
-                    {% if task %}Update Task{% else %}Save Task{% endif %}
+                    {% if task %}
+                        {% trans "Update Task" %}
+                    {% else %}
+                        {% trans "Save Task" %}
+                    {% endif %}
                 </button>
 
                 <a href="{% url 'task_list' %}" class="task-cancel-btn">
-                    Cancel
+                    {% trans "Cancel" %}
                 </a>
+
             </div>
         </form>
+
     </div>
 
 </body>

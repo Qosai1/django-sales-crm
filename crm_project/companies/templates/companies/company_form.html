@@ -1,10 +1,13 @@
-{% load static %}
+
+{% load static i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ LANGUAGE_CODE }}" dir="{% if LANGUAGE_CODE == 'ar' %}rtl{% else %}ltr{% endif %}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Add Company</title>
+    <title>{% if company %}{% trans "Edit Company" %}{% else %}{% trans "Add Company" %}{% endif %}</title>
 
     <link rel="stylesheet" href="{% static 'companies/style.css' %}">
 </head>
@@ -12,7 +15,13 @@
 
     <div class="container">
         <div class="page-header">
-            <h1>{% if company %} Edit Company{% else %} Add Company{% endif %}</h1>
+            <h1>
+                {% if company %}
+                    {% trans "Edit Company" %}
+                {% else %}
+                    {% trans "Add Company" %}
+                {% endif %}
+            </h1>
         </div>
 
         <div class="form-card">
@@ -23,11 +32,15 @@
 
                 <div class="form-actions">
                     <a href="{% url 'company_list' %}" class="btn-cancel">
-                        Cancel
+                        {% trans "Cancel" %}
                     </a>
 
                     <button type="submit" class="btn-save">
-                        {% if company %} Update Company {% else %} Save Company{% endif %}
+                        {% if company %}
+                            {% trans "Update Company" %}
+                        {% else %}
+                            {% trans "Save Company" %}
+                        {% endif %}
                     </button>
                 </div>
             </form>

@@ -1,10 +1,20 @@
-{% load static %}
+
+{% load static i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ LANGUAGE_CODE }}" dir="{% if LANGUAGE_CODE == 'ar' %}rtl{% else %}ltr{% endif %}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Add Contact</title>
+
+    <title>
+        {% if contact %}
+            {% trans "Edit Contact" %}
+        {% else %}
+            {% trans "Add Contact" %}
+        {% endif %}
+    </title>
 
     <link rel="stylesheet" href="{% static 'companies/style.css' %}">
 </head>
@@ -12,7 +22,13 @@
 
     <div class="container">
         <div class="page-header">
-            <h1>{% if contact %}Edit Contact{% else %}Add Contact{% endif %}</h1>
+            <h1>
+                {% if contact %}
+                    {% trans "Edit Contact" %}
+                {% else %}
+                    {% trans "Add Contact" %}
+                {% endif %}
+            </h1>
         </div>
 
         <div class="form-card">
@@ -23,11 +39,15 @@
 
                 <div class="form-actions">
                     <a href="{% url 'contact_list' %}" class="btn-cancel">
-                        Cancel
+                        {% trans "Cancel" %}
                     </a>
 
                     <button type="submit" class="btn-save">
-                        {% if contact %}Update Contact{% else %}Save Contact{% endif %}
+                        {% if contact %}
+                            {% trans "Update Contact" %}
+                        {% else %}
+                            {% trans "Save Contact" %}
+                        {% endif %}
                     </button>
                 </div>
             </form>

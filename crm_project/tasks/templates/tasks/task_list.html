@@ -1,7 +1,8 @@
-{% extends "base.html" %}
-{% load static %}
 
-{% block title %}Tasks{% endblock %}
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block title %}{% trans "Tasks" %}{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'tasks/style.css' %}">
@@ -12,28 +13,29 @@
 <div class="container">
 
     <div class="page-header">
-    <h1>Tasks</h1>
+        <h1>{% trans "Tasks" %}</h1>
 
-    <div class="header-actions">
-        <form method="GET" action="{% url 'task_list' %}" class="search-form">
-            <input
-                type="search"
-                name="q"
-                placeholder="Search task..."
-                value="{{ request.GET.q|default:'' }}"
-            >
-        </form>
+        <div class="header-actions">
+            <form method="GET" action="{% url 'task_list' %}" class="search-form" id="task-search-form">
+                <input
+                    type="search"
+                    id="task-search-input"
+                    name="q"
+                    placeholder="{% trans 'Search task...' %}"
+                    value="{{ request.GET.q|default:'' }}"
+                >
+            </form>
 
-        <a href="{% url 'task_create' %}" class="btn-primary">
-            + Add Tasks
-        </a>
+            <a href="{% url 'task_create' %}" class="btn-primary">
+                + {% trans "Add Tasks" %}
+            </a>
+        </div>
     </div>
-</div>
 
     <!-- Overdue Tasks -->
     <section class="task-section">
         <h2>
-            Overdue
+            {% trans "Overdue" %}
             <span class="task-count">{{ overdue_tasks.count }}</span>
         </h2>
 
@@ -43,8 +45,11 @@
                 <div class="task-title-row">
                     <form method="POST" action="{% url 'task_complete' task.id %}" class="complete-form">
                         {% csrf_token %}
-                        <button type="submit" class="complete-checkbox" title="Mark as complete"
-                            aria-label="Complete {{ task.title }}">
+                        <button
+                            type="submit"
+                            class="complete-checkbox"
+                            title="{% trans 'Mark as complete' %}"
+                            aria-label="{% trans 'Complete' %} {{ task.title }}">
                         </button>
                     </form>
 
@@ -60,19 +65,15 @@
                         {{ task.get_priority_display }}
                     </span>
 
-
                     <details class="task-menu">
-                        <summary title="Task actions">
-                           <summary title="Task actions">⚙</summary>
-                        </summary>
+                        <summary title="{% trans 'Task actions' %}">⚙</summary>
 
                         <div class="task-menu-content">
-                            <a href="{% url 'task_edit' task.id %}">Edit</a>
-
-                           
+                            <a href="{% url 'task_edit' task.id %}">
+                                {% trans "Edit" %}
+                            </a>
                         </div>
                     </details>
-
                 </div>
 
                 {% if task.description %}
@@ -81,14 +82,14 @@
             </div>
         </article>
         {% empty %}
-        <p class="empty-message">No overdue tasks.</p>
+        <p class="empty-message">{% trans "No overdue tasks." %}</p>
         {% endfor %}
     </section>
 
     <!-- Today's Tasks -->
     <section class="task-section">
         <h2>
-            Today
+            {% trans "Today" %}
             <span class="task-count">{{ today_tasks.count }}</span>
         </h2>
 
@@ -98,8 +99,11 @@
                 <div class="task-title-row">
                     <form method="POST" action="{% url 'task_complete' task.id %}" class="complete-form">
                         {% csrf_token %}
-                        <button type="submit" class="complete-checkbox" title="Mark as complete"
-                            aria-label="Complete {{ task.title }}">
+                        <button
+                            type="submit"
+                            class="complete-checkbox"
+                            title="{% trans 'Mark as complete' %}"
+                            aria-label="{% trans 'Complete' %} {{ task.title }}">
                         </button>
                     </form>
 
@@ -107,18 +111,21 @@
                         {{ task.title }}
                     </a>
 
-                    <span class="task-date today-date">Today</span>
+                    <span class="task-date today-date">
+                        {% trans "Today" %}
+                    </span>
 
                     <span class="task-priority priority-{{ task.priority }}">
                         {{ task.get_priority_display }}
                     </span>
 
                     <details class="task-menu">
-                        <summary title="Task actions">⚙</summary>
-                        <div class="task-menu-content">
-                            <a href="{% url 'task_edit' task.id %}">Edit</a>
+                        <summary title="{% trans 'Task actions' %}">⚙</summary>
 
-                           
+                        <div class="task-menu-content">
+                            <a href="{% url 'task_edit' task.id %}">
+                                {% trans "Edit" %}
+                            </a>
                         </div>
                     </details>
                 </div>
@@ -129,14 +136,14 @@
             </div>
         </article>
         {% empty %}
-        <p class="empty-message">No tasks due today.</p>
+        <p class="empty-message">{% trans "No tasks due today." %}</p>
         {% endfor %}
     </section>
 
     <!-- Upcoming Tasks -->
     <section class="task-section">
         <h2>
-            Upcoming
+            {% trans "Upcoming" %}
             <span class="task-count">{{ upcoming_tasks.count }}</span>
         </h2>
 
@@ -146,8 +153,11 @@
                 <div class="task-title-row">
                     <form method="POST" action="{% url 'task_complete' task.id %}" class="complete-form">
                         {% csrf_token %}
-                        <button type="submit" class="complete-checkbox" title="Mark as complete"
-                            aria-label="Complete {{ task.title }}">
+                        <button
+                            type="submit"
+                            class="complete-checkbox"
+                            title="{% trans 'Mark as complete' %}"
+                            aria-label="{% trans 'Complete' %} {{ task.title }}">
                         </button>
                     </form>
 
@@ -164,11 +174,12 @@
                     </span>
 
                     <details class="task-menu">
-                        <summary title="Task actions">⚙</summary>
-                        <div class="task-menu-content">
-                            <a href="{% url 'task_edit' task.id %}">Edit</a>
+                        <summary title="{% trans 'Task actions' %}">⚙</summary>
 
-                            
+                        <div class="task-menu-content">
+                            <a href="{% url 'task_edit' task.id %}">
+                                {% trans "Edit" %}
+                            </a>
                         </div>
                     </details>
                 </div>
@@ -179,14 +190,14 @@
             </div>
         </article>
         {% empty %}
-        <p class="empty-message">No upcoming tasks.</p>
+        <p class="empty-message">{% trans "No upcoming tasks." %}</p>
         {% endfor %}
     </section>
 
     <!-- Completed Tasks -->
     <section class="task-section">
         <h2>
-            Completed
+            {% trans "Completed" %}
             <span class="task-count">{{ completed_tasks.count }}</span>
         </h2>
 
@@ -201,11 +212,14 @@
                     </a>
 
                     <details class="task-menu">
-                        <summary title="Task actions">⚙</summary>
-                        <div class="task-menu-content">
-                            <a href="{% url 'task_edit' task.id %}">Edit</a>
+                        <summary title="{% trans 'Task actions' %}">⚙</summary>
 
-                           
+                        <div class="task-menu-content">
+                            <a href="{% url 'task_edit' task.id %}">
+                                {% trans "Edit" %}
+                            </a>
+                        </div>
+                    </details>
                 </div>
 
                 {% if task.description %}
@@ -214,7 +228,7 @@
             </div>
         </article>
         {% empty %}
-        <p class="empty-message">No completed tasks.</p>
+        <p class="empty-message">{% trans "No completed tasks." %}</p>
         {% endfor %}
     </section>
 

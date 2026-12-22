@@ -1,0 +1,752 @@
+# Arabic translations for Django CRM.
+msgid ""
+msgstr ""
+"Project-Id-Version: Django CRM\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 12:21+0200\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+#: .\accounts\templates\accounts\create_user.html:11
+#: .\accounts\templates\accounts\create_user.html:61 .\templates\base.html:80
+msgid "Create User"
+msgstr "إنشاء مستخدم"
+
+#: .\accounts\templates\accounts\create_user.html:17
+msgid "Create New User"
+msgstr "إنشاء مستخدم جديد"
+
+#: .\accounts\templates\accounts\create_user.html:20
+msgid "Add a new user to the Sales system"
+msgstr "أضف مستخدماً جديداً إلى نظام المبيعات"
+
+#: .\accounts\templates\accounts\create_user.html:34
+msgid "Username"
+msgstr "اسم المستخدم"
+
+#: .\accounts\templates\accounts\create_user.html:43
+msgid "Password"
+msgstr "كلمة المرور"
+
+#: .\accounts\templates\accounts\create_user.html:52
+msgid "Confirm Password"
+msgstr "تأكيد كلمة المرور"
+
+#: .\accounts\templates\accounts\create_user.html:65
+msgid "Back to Dashboard"
+msgstr "العودة إلى لوحة التحكم"
+
+#: .\companies\forms.py:21 .\companies\templates\companies\company_list.html:39
+msgid "Company Name"
+msgstr "اسم الشركة"
+
+#: .\companies\forms.py:22
+#: .\companies\templates\companies\company_detail.html:134
+#: .\companies\templates\companies\company_list.html:40
+#: .\contacts\templates\contacts\contact_detail.html:197
+msgid "Industry"
+msgstr "المجال"
+
+#: .\companies\forms.py:23
+#: .\companies\templates\companies\company_detail.html:163
+msgid "Website"
+msgstr "الموقع الإلكتروني"
+
+#: .\companies\forms.py:24
+#: .\companies\templates\companies\company_detail.html:149
+#: .\companies\templates\companies\company_list.html:42 .\contacts\forms.py:23
+#: .\contacts\templates\contacts\contact_detail.html:178
+#: .\contacts\templates\contacts\contact_list.html:43
+msgid "Phone"
+msgstr "الهاتف"
+
+#: .\companies\forms.py:25
+#: .\companies\templates\companies\company_detail.html:154
+#: .\companies\templates\companies\company_list.html:43 .\contacts\forms.py:22
+#: .\contacts\templates\contacts\contact_detail.html:169
+#: .\contacts\templates\contacts\contact_list.html:42
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+#: .\companies\forms.py:26
+#: .\companies\templates\companies\company_detail.html:144
+msgid "Address"
+msgstr "العنوان"
+
+#: .\companies\forms.py:27
+#: .\companies\templates\companies\company_detail.html:139
+#: .\companies\templates\companies\company_list.html:41
+#: .\contacts\templates\contacts\contact_detail.html:204
+msgid "City"
+msgstr "المدينة"
+
+#: .\companies\templates\companies\company_detail.html:5
+msgid "Company Details"
+msgstr "تفاصيل الشركة"
+
+#: .\companies\templates\companies\company_detail.html:15
+msgid "All companies"
+msgstr "جميع الشركات"
+
+#: .\companies\templates\companies\company_detail.html:35
+msgid "New contact"
+msgstr "جهة اتصال جديدة"
+
+#: .\companies\templates\companies\company_detail.html:39
+#: .\deals\templates\deals\deal_detail.html:39
+msgid "New deal"
+msgstr "صفقة جديدة"
+
+#: .\companies\templates\companies\company_detail.html:43
+#: .\contacts\templates\contacts\contact_detail.html:46
+#: .\deals\templates\deals\deal_detail.html:47
+#: .\deals\templates\deals\deal_list.html:135
+#: .\tasks\templates\tasks\task_list.html:73
+#: .\tasks\templates\tasks\task_list.html:127
+#: .\tasks\templates\tasks\task_list.html:181
+#: .\tasks\templates\tasks\task_list.html:219
+msgid "Edit"
+msgstr "تعديل"
+
+#: .\companies\templates\companies\company_detail.html:54
+#: .\companies\templates\companies\company_detail.html:76
+#: .\companies\templates\companies\company_list.html:44
+#: .\contacts\templates\contacts\contact_list.html:5
+#: .\contacts\templates\contacts\contact_list.html:16 .\templates\base.html:55
+msgid "Contacts"
+msgstr "جهات الاتصال"
+
+#: .\companies\templates\companies\company_detail.html:59
+#: .\contacts\templates\contacts\contact_detail.html:59
+msgid "Open deals"
+msgstr "الصفقات المفتوحة"
+
+#: .\companies\templates\companies\company_detail.html:64
+#: .\contacts\templates\contacts\contact_detail.html:64
+msgid "Open value"
+msgstr "قيمة الصفقات المفتوحة"
+
+#: .\companies\templates\companies\company_detail.html:69
+#: .\contacts\templates\contacts\contact_detail.html:69
+msgid "Won value"
+msgstr "قيمة الصفقات الرابحة"
+
+#: .\companies\templates\companies\company_detail.html:97
+msgid "No contacts associated with this company yet."
+msgstr "لا توجد جهات اتصال مرتبطة بهذه الشركة حتى الآن."
+
+#: .\companies\templates\companies\company_detail.html:104
+#: .\companies\templates\companies\company_list.html:45
+#: .\contacts\templates\contacts\contact_detail.html:81
+#: .\deals\templates\deals\deal_detail.html:5
+#: .\deals\templates\deals\deal_detail.html:15
+#: .\deals\templates\deals\deal_list.html:5
+#: .\deals\templates\deals\deal_list.html:16 .\templates\base.html:67
+msgid "Deals"
+msgstr "الصفقات"
+
+#: .\companies\templates\companies\company_detail.html:114
+#: .\contacts\templates\contacts\contact_detail.html:92
+#: .\deals\templates\deals\deal_detail.html:63
+#: .\deals\templates\deals\deal_detail.html:170
+msgid "Value"
+msgstr "القيمة"
+
+#: .\companies\templates\companies\company_detail.html:121
+msgid "No deals associated with this company yet."
+msgstr "لا توجد صفقات مرتبطة بهذه الشركة حتى الآن."
+
+#: .\companies\templates\companies\company_detail.html:131
+#: .\contacts\templates\contacts\contact_detail.html:166
+#: .\deals\templates\deals\deal_detail.html:162
+msgid "Details"
+msgstr "التفاصيل"
+
+#: .\companies\templates\companies\company_form.html:10
+#: .\companies\templates\companies\company_form.html:20
+msgid "Edit Company"
+msgstr "تعديل الشركة"
+
+#: .\companies\templates\companies\company_form.html:10
+#: .\companies\templates\companies\company_form.html:22
+#: .\companies\templates\companies\company_list.html:29
+msgid "Add Company"
+msgstr "إضافة شركة"
+
+#: .\companies\templates\companies\company_form.html:35
+#: .\contacts\templates\contacts\contact_form.html:42
+#: .\deals\templates\deals\deal_form.html:102
+#: .\tasks\templates\tasks\task_form.html:59
+msgid "Cancel"
+msgstr "إلغاء"
+
+#: .\companies\templates\companies\company_form.html:40
+msgid "Update Company"
+msgstr "تحديث الشركة"
+
+#: .\companies\templates\companies\company_form.html:42
+msgid "Save Company"
+msgstr "حفظ الشركة"
+
+#: .\companies\templates\companies\company_list.html:5
+#: .\companies\templates\companies\company_list.html:16
+#: .\templates\base.html:61
+msgid "Companies"
+msgstr "الشركات"
+
+#: .\companies\templates\companies\company_list.html:23
+msgid "Search companies..."
+msgstr "ابحث عن الشركات..."
+
+#: .\companies\templates\companies\company_list.html:70
+msgid "No companies found."
+msgstr "لم يتم العثور على شركات."
+
+#: .\companies\templates\companies\company_list.html:71
+msgid "Add your first company to get started."
+msgstr "أضف شركتك الأولى للبدء."
+
+#: .\contacts\forms.py:19 .\contacts\templates\contacts\contact_detail.html:188
+#: .\contacts\templates\contacts\contact_list.html:40 .\deals\forms.py:66
+#: .\deals\templates\deals\deal_detail.html:143
+#: .\deals\templates\deals\deal_detail.html:182
+msgid "Company"
+msgstr "الشركة"
+
+#: .\contacts\forms.py:20 .\contacts\templates\contacts\contact_list.html:39
+msgid "Contact Name"
+msgstr "اسم جهة الاتصال"
+
+#: .\contacts\forms.py:21 .\contacts\templates\contacts\contact_list.html:41
+msgid "Job Title"
+msgstr "المسمى الوظيفي"
+
+#: .\contacts\templates\contacts\contact_detail.html:5
+msgid "Contact Details"
+msgstr "تفاصيل جهة الاتصال"
+
+#: .\contacts\templates\contacts\contact_detail.html:15
+msgid "All Contacts"
+msgstr "جميع جهات الاتصال"
+
+#: .\contacts\templates\contacts\contact_detail.html:30
+msgid "at"
+msgstr "في"
+
+#: .\contacts\templates\contacts\contact_detail.html:40
+msgid "New Task"
+msgstr "مهمة جديدة"
+
+#: .\contacts\templates\contacts\contact_detail.html:43
+msgid "New Deal"
+msgstr "صفقة جديدة"
+
+#: .\contacts\templates\contacts\contact_detail.html:74
+#: .\deals\templates\deals\deal_detail.html:75
+msgid "Open tasks"
+msgstr "المهام المفتوحة"
+
+#: .\contacts\templates\contacts\contact_detail.html:99
+msgid "No deals associated with this contact yet."
+msgstr "لا توجد صفقات مرتبطة بجهة الاتصال هذه حتى الآن."
+
+#: .\contacts\templates\contacts\contact_detail.html:106
+#: .\deals\templates\deals\deal_detail.html:82
+#: .\tasks\templates\tasks\task_list.html:5
+#: .\tasks\templates\tasks\task_list.html:16 .\templates\base.html:73
+msgid "Tasks"
+msgstr "المهام"
+
+#: .\contacts\templates\contacts\contact_detail.html:122
+#: .\deals\templates\deals\deal_detail.html:98 .\tasks\forms.py:23
+#: .\tasks\templates\tasks\task_detail.html:41
+msgid "Priority"
+msgstr "الأولوية"
+
+#: .\contacts\templates\contacts\contact_detail.html:125
+#: .\deals\templates\deals\deal_detail.html:101
+msgid "Due"
+msgstr "تاريخ الاستحقاق"
+
+#: .\contacts\templates\contacts\contact_detail.html:127
+#: .\deals\templates\deals\deal_detail.html:103
+msgid "No due date"
+msgstr "لا يوجد تاريخ استحقاق"
+
+#: .\contacts\templates\contacts\contact_detail.html:134
+#: .\dashboard\templates\dashboard\dashboard.html:131
+#: .\deals\templates\deals\deal_detail.html:110
+#: .\tasks\templates\tasks\task_detail.html:48
+#: .\tasks\templates\tasks\task_list.html:200
+msgid "Completed"
+msgstr "مكتملة"
+
+#: .\contacts\templates\contacts\contact_detail.html:136
+#: .\deals\templates\deals\deal_detail.html:112
+msgid "Open"
+msgstr "مفتوحة"
+
+#: .\contacts\templates\contacts\contact_detail.html:145
+#: .\deals\templates\deals\deal_detail.html:121
+msgid "Reopen"
+msgstr "إعادة فتح"
+
+#: .\contacts\templates\contacts\contact_detail.html:147
+#: .\deals\templates\deals\deal_detail.html:123
+#: .\tasks\templates\tasks\task_list.html:52
+#: .\tasks\templates\tasks\task_list.html:106
+#: .\tasks\templates\tasks\task_list.html:160
+msgid "Complete"
+msgstr "إكمال"
+
+#: .\contacts\templates\contacts\contact_detail.html:156
+msgid "No tasks associated with this contact yet."
+msgstr "لا توجد مهام مرتبطة بجهة الاتصال هذه حتى الآن."
+
+#: .\contacts\templates\contacts\contact_detail.html:183
+msgid "Job title"
+msgstr "المسمى الوظيفي"
+
+#: .\contacts\templates\contacts\contact_form.html:13
+#: .\contacts\templates\contacts\contact_form.html:27
+msgid "Edit Contact"
+msgstr "تعديل جهة الاتصال"
+
+#: .\contacts\templates\contacts\contact_form.html:15
+#: .\contacts\templates\contacts\contact_form.html:29
+#: .\contacts\templates\contacts\contact_list.html:29
+msgid "Add Contact"
+msgstr "إضافة جهة اتصال"
+
+#: .\contacts\templates\contacts\contact_form.html:47
+msgid "Update Contact"
+msgstr "تحديث جهة الاتصال"
+
+#: .\contacts\templates\contacts\contact_form.html:49
+msgid "Save Contact"
+msgstr "حفظ جهة الاتصال"
+
+#: .\contacts\templates\contacts\contact_list.html:23
+msgid "Search contact..."
+msgstr "ابحث عن جهة اتصال..."
+
+#: .\contacts\templates\contacts\contact_list.html:44 .\tasks\forms.py:25
+#: .\tasks\templates\tasks\task_detail.html:64
+msgid "Deal"
+msgstr "الصفقة"
+
+#: .\contacts\templates\contacts\contact_list.html:88
+msgid "No contacts found."
+msgstr "لم يتم العثور على جهات اتصال."
+
+#: .\contacts\templates\contacts\contact_list.html:89
+msgid "Add your first contact to get started."
+msgstr "أضف جهة الاتصال الأولى للبدء."
+
+#: .\dashboard\templates\dashboard\dashboard.html:5
+#: .\dashboard\templates\dashboard\dashboard.html:17 .\templates\base.html:49
+msgid "Dashboard"
+msgstr "لوحة التحكم"
+
+#: .\dashboard\templates\dashboard\dashboard.html:28
+msgid "Total Companies"
+msgstr "إجمالي الشركات"
+
+#: .\dashboard\templates\dashboard\dashboard.html:38
+msgid "Total Contacts"
+msgstr "إجمالي جهات الاتصال"
+
+#: .\dashboard\templates\dashboard\dashboard.html:48
+#: .\deals\templates\deals\deal_list.html:38
+msgid "Total Deals"
+msgstr "إجمالي الصفقات"
+
+#: .\dashboard\templates\dashboard\dashboard.html:58
+msgid "Total Tasks"
+msgstr "إجمالي المهام"
+
+#: .\dashboard\templates\dashboard\dashboard.html:70
+msgid "Recent Companies"
+msgstr "أحدث الشركات"
+
+#: .\dashboard\templates\dashboard\dashboard.html:81
+msgid "No companies yet."
+msgstr "لا توجد شركات حتى الآن."
+
+#: .\dashboard\templates\dashboard\dashboard.html:87
+msgid "Recent Contacts"
+msgstr "أحدث جهات الاتصال"
+
+#: .\dashboard\templates\dashboard\dashboard.html:98
+msgid "No contacts yet."
+msgstr "لا توجد جهات اتصال حتى الآن."
+
+#: .\dashboard\templates\dashboard\dashboard.html:104
+msgid "Recent Deals"
+msgstr "أحدث الصفقات"
+
+#: .\dashboard\templates\dashboard\dashboard.html:115
+#: .\dashboard\templates\dashboard\dashboard.html:166
+msgid "No deals yet."
+msgstr "لا توجد صفقات حتى الآن."
+
+#: .\dashboard\templates\dashboard\dashboard.html:121
+msgid "Recent Tasks"
+msgstr "أحدث المهام"
+
+#: .\dashboard\templates\dashboard\dashboard.html:133
+msgid "Pending"
+msgstr "قيد الانتظار"
+
+#: .\dashboard\templates\dashboard\dashboard.html:138
+msgid "No tasks yet."
+msgstr "لا توجد مهام حتى الآن."
+
+#: .\dashboard\templates\dashboard\dashboard.html:144
+msgid "Deals by Stage"
+msgstr "الصفقات حسب المرحلة"
+
+#: .\dashboard\templates\dashboard\dashboard.html:152
+msgid "deals"
+msgstr "صفقات"
+
+#: .\dashboard\templates\dashboard\dashboard.html:174
+msgid "Upcoming tasks"
+msgstr "المهام القادمة"
+
+#: .\dashboard\templates\dashboard\dashboard.html:195
+msgid "Mark task as completed"
+msgstr "تحديد المهمة كمكتملة"
+
+#: .\dashboard\templates\dashboard\dashboard.html:211
+#: .\tasks\templates\tasks\task_list.html:92
+#: .\tasks\templates\tasks\task_list.html:115
+msgid "Today"
+msgstr "اليوم"
+
+#: .\dashboard\templates\dashboard\dashboard.html:215
+msgid "Tomorrow"
+msgstr "غداً"
+
+#: .\dashboard\templates\dashboard\dashboard.html:246
+#: .\tasks\templates\tasks\task_list.html:193
+msgid "No upcoming tasks."
+msgstr "لا توجد مهام قادمة."
+
+#: .\dashboard\templates\dashboard\dashboard.html:252
+msgid "All tasks"
+msgstr "جميع المهام"
+
+#: .\deals\forms.py:38
+msgid "Enter deal title"
+msgstr ""
+
+#: .\deals\forms.py:51
+msgid "Enter deal value"
+msgstr ""
+
+#: .\deals\forms.py:65
+msgid "Deal Name"
+msgstr "الصفقة"
+
+#: .\deals\forms.py:67
+msgid "Contact Person"
+msgstr "اختر جهة الاتصال"
+
+#: .\deals\forms.py:68
+msgid "Responsible Employee"
+msgstr ""
+
+#: .\deals\forms.py:69
+msgid "Deal Value"
+msgstr "القيمة"
+
+#: .\deals\forms.py:70
+msgid "Deal Stage"
+msgstr "الصفقات حسب المرحلة"
+
+#: .\deals\forms.py:71
+msgid "Expected Closing Date"
+msgstr "تاريخ الإغلاق المتوقع"
+
+#: .\deals\models.py:11
+msgid "New"
+msgstr "جديدة"
+
+#: .\deals\models.py:12
+msgid "Qualified"
+msgstr "مؤهلة"
+
+#: .\deals\models.py:13
+msgid "Proposal"
+msgstr "عرض"
+
+#: .\deals\models.py:14
+msgid "Negotiation"
+msgstr "تفاوض"
+
+#: .\deals\models.py:15
+msgid "Won"
+msgstr "رابحة"
+
+#: .\deals\models.py:16
+msgid "Lost"
+msgstr "خاسرة"
+
+#: .\deals\models.py:58
+msgid "Assigned To"
+msgstr "مسندة إلى"
+
+#: .\deals\templates\deals\deal_detail.html:19
+msgid "All deals"
+msgstr "جميع الصفقات"
+
+#: .\deals\templates\deals\deal_detail.html:43
+msgid "New task"
+msgstr "مهمة جديدة"
+
+#: .\deals\templates\deals\deal_detail.html:58
+#: .\deals\templates\deals\deal_detail.html:165
+#: .\deals\templates\deals\deal_list.html:114
+msgid "Stage"
+msgstr "المرحلة"
+
+#: .\deals\templates\deals\deal_detail.html:68
+#: .\deals\templates\deals\deal_detail.html:175
+msgid "Expected close"
+msgstr "تاريخ الإغلاق المتوقع"
+
+#: .\deals\templates\deals\deal_detail.html:132
+msgid "No tasks associated with this deal yet."
+msgstr "لا توجد مهام مرتبطة بهذه الصفقة حتى الآن."
+
+#: .\deals\templates\deals\deal_detail.html:138
+msgid "People and company"
+msgstr "الأشخاص والشركة"
+
+#: .\deals\templates\deals\deal_detail.html:150
+#: .\deals\templates\deals\deal_detail.html:195 .\tasks\forms.py:24
+#: .\tasks\templates\tasks\task_detail.html:55
+msgid "Contact"
+msgstr "جهة الاتصال"
+
+#: .\deals\templates\deals\deal_detail.html:153
+msgid "No contact associated with this deal."
+msgstr "لا توجد جهة اتصال مرتبطة بهذه الصفقة."
+
+#: .\deals\templates\deals\deal_detail.html:208
+msgid "Assigned to"
+msgstr "مسندة إلى"
+
+#: .\deals\templates\deals\deal_detail.html:213
+#: .\tasks\templates\tasks\task_detail.html:73
+msgid "Created"
+msgstr "تاريخ الإنشاء"
+
+#: .\deals\templates\deals\deal_detail.html:218
+msgid "Last updated"
+msgstr "آخر تحديث"
+
+#: .\deals\templates\deals\deal_form.html:14
+#: .\deals\templates\deals\deal_form.html:29
+msgid "Edit Deal"
+msgstr "تعديل الصفقة"
+
+#: .\deals\templates\deals\deal_form.html:16
+#: .\deals\templates\deals\deal_form.html:31
+msgid "Create New Deal"
+msgstr "إنشاء صفقة جديدة"
+
+#: .\deals\templates\deals\deal_form.html:36
+msgid "All Deals"
+msgstr "جميع الصفقات"
+
+#: .\deals\templates\deals\deal_form.html:59
+msgid "Select Contact Person"
+msgstr "اختر جهة الاتصال"
+
+#: .\deals\templates\deals\deal_form.html:72
+msgid "No contacts available"
+msgstr "لا توجد جهات اتصال متاحة"
+
+#: .\deals\templates\deals\deal_form.html:107
+msgid "Save Changes"
+msgstr "حفظ التغييرات"
+
+#: .\deals\templates\deals\deal_form.html:109
+msgid "Save Deal"
+msgstr "حفظ الصفقة"
+
+#: .\deals\templates\deals\deal_list.html:24
+msgid "Search deal..."
+msgstr "ابحث عن صفقة..."
+
+#: .\deals\templates\deals\deal_list.html:30
+msgid "Add Deal"
+msgstr "إضافة صفقة"
+
+#: .\deals\templates\deals\deal_list.html:43
+msgid "Open Deals"
+msgstr "الصفقات المفتوحة"
+
+#: .\deals\templates\deals\deal_list.html:48
+msgid "Won Deals"
+msgstr "الصفقات الرابحة"
+
+#: .\deals\templates\deals\deal_list.html:53
+msgid "Lost Deals"
+msgstr "الصفقات الخاسرة"
+
+#: .\deals\templates\deals\deal_list.html:108
+msgid "No date"
+msgstr "لا يوجد تاريخ"
+
+#: .\deals\templates\deals\deal_list.html:145
+#: .\deals\templates\deals\deal_list.html:158
+msgid "No deals in this stage"
+msgstr "لا توجد صفقات في هذه المرحلة"
+
+#: .\deals\templates\deals\deal_list.html:159
+msgid "Could not update deal stage"
+msgstr "تعذر تحديث مرحلة الصفقة"
+
+#: .\deals\templates\deals\deal_list.html:160
+msgid "Update failed"
+msgstr "فشل التحديث"
+
+#: .\deals\templates\deals\deal_list.html:161
+msgid "Failed to update deal stage. Please try again."
+msgstr "فشل تحديث مرحلة الصفقة. يرجى المحاولة مرة أخرى."
+
+#: .\deals\templates\deals\deal_list.html:162
+msgid "Failed to update the deal stage. Please try again."
+msgstr "فشل تحديث مرحلة الصفقة. يرجى المحاولة مرة أخرى."
+
+#: .\tasks\forms.py:20
+msgid "Task Title"
+msgstr "تفاصيل المهمة"
+
+#: .\tasks\forms.py:21 .\tasks\templates\tasks\task_detail.html:26
+msgid "Description"
+msgstr "الوصف"
+
+#: .\tasks\forms.py:22 .\tasks\templates\tasks\task_detail.html:32
+msgid "Due Date"
+msgstr "تاريخ الاستحقاق"
+
+#: .\tasks\templates\tasks\task_detail.html:5
+#: .\tasks\templates\tasks\task_detail.html:16
+msgid "Task Details"
+msgstr "تفاصيل المهمة"
+
+#: .\tasks\templates\tasks\task_detail.html:19
+msgid "All Tasks"
+msgstr "جميع المهام"
+
+#: .\tasks\templates\tasks\task_detail.html:27
+msgid "No description provided."
+msgstr "لم يتم تقديم وصف."
+
+#: .\tasks\templates\tasks\task_detail.html:36
+msgid "Not set"
+msgstr "غير محدد"
+
+#: .\tasks\templates\tasks\task_detail.html:46
+msgid "Status"
+msgstr "الحالة"
+
+#: .\tasks\templates\tasks\task_detail.html:50
+msgid "Incomplete"
+msgstr "غير مكتملة"
+
+#: .\tasks\templates\tasks\task_detail.html:59
+#: .\tasks\templates\tasks\task_detail.html:68
+msgid "Not assigned"
+msgstr "غير مسندة"
+
+#: .\tasks\templates\tasks\task_detail.html:78
+msgid "Last Updated"
+msgstr "آخر تحديث"
+
+#: .\tasks\templates\tasks\task_detail.html:85
+#: .\tasks\templates\tasks\task_form.html:14
+#: .\tasks\templates\tasks\task_form.html:29
+msgid "Edit Task"
+msgstr "تعديل المهمة"
+
+#: .\tasks\templates\tasks\task_form.html:16
+msgid "Add Task"
+msgstr "إضافة مهمة"
+
+#: .\tasks\templates\tasks\task_form.html:31
+msgid "Add New Task"
+msgstr "إضافة مهمة جديدة"
+
+#: .\tasks\templates\tasks\task_form.html:37
+msgid "Update the task details below."
+msgstr "حدّث تفاصيل المهمة أدناه."
+
+#: .\tasks\templates\tasks\task_form.html:39
+msgid "Create a task, set its priority, and track its due date."
+msgstr "أنشئ مهمة، وحدد أولويتها، وتابع تاريخ استحقاقها."
+
+#: .\tasks\templates\tasks\task_form.html:52
+msgid "Update Task"
+msgstr "تحديث المهمة"
+
+#: .\tasks\templates\tasks\task_form.html:54
+msgid "Save Task"
+msgstr "حفظ المهمة"
+
+#: .\tasks\templates\tasks\task_list.html:24
+msgid "Search task..."
+msgstr "ابحث عن مهمة..."
+
+#: .\tasks\templates\tasks\task_list.html:30
+msgid "Add Tasks"
+msgstr "إضافة مهام"
+
+#: .\tasks\templates\tasks\task_list.html:38
+msgid "Overdue"
+msgstr "متأخرة"
+
+#: .\tasks\templates\tasks\task_list.html:51
+#: .\tasks\templates\tasks\task_list.html:105
+#: .\tasks\templates\tasks\task_list.html:159
+msgid "Mark as complete"
+msgstr "تحديد كمكتملة"
+
+#: .\tasks\templates\tasks\task_list.html:69
+#: .\tasks\templates\tasks\task_list.html:123
+#: .\tasks\templates\tasks\task_list.html:177
+#: .\tasks\templates\tasks\task_list.html:215
+msgid "Task actions"
+msgstr "إجراءات المهمة"
+
+#: .\tasks\templates\tasks\task_list.html:85
+msgid "No overdue tasks."
+msgstr "لا توجد مهام متأخرة."
+
+#: .\tasks\templates\tasks\task_list.html:139
+msgid "No tasks due today."
+msgstr "لا توجد مهام مستحقة اليوم."
+
+#: .\tasks\templates\tasks\task_list.html:146
+msgid "Upcoming"
+msgstr "القادمة"
+
+#: .\tasks\templates\tasks\task_list.html:231
+msgid "No completed tasks."
+msgstr "لا توجد مهام مكتملة."
+
+#: .\templates\base.html:89
+msgid "Logout"
+msgstr "تسجيل الخروج"
+
+#: .\templates\base.html:95
+msgid "Welcome"
+msgstr "مرحباً"

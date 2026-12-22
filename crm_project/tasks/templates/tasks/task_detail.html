@@ -1,8 +1,8 @@
 
 {% extends "base.html" %}
-{% load static %}
+{% load static i18n %}
 
-{% block title %}{{ task.title }} | Task Details{% endblock %}
+{% block title %}{{ task.title }} | {% trans "Task Details" %}{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'tasks/task_detail.css' %}">
@@ -13,76 +13,76 @@
 <div class="task-details-page">
 
     <header class="tasks-header">
-        <h1>Task Details</h1>
+        <h1>{% trans "Task Details" %}</h1>
 
         <a href="{% url 'task_list' %}" class="new-task-button">
-            ← All Tasks
+            ← {% trans "All Tasks" %}
         </a>
     </header>
 
     <section class="task-section">
         <h2>{{ task.title }}</h2>
 
-        <p><strong>Description:</strong></p>
-        <p>{{ task.description|default:"No description provided." }}</p>
+        <p><strong>{% trans "Description" %}:</strong></p>
+        <p>{{ task.description|default:_("No description provided.") }}</p>
 
         <hr>
 
         <p>
-            <strong>Due Date:</strong>
+            <strong>{% trans "Due Date" %}:</strong>
             {% if task.due_date %}
                 {{ task.due_date|date:"M d, Y - H:i" }}
             {% else %}
-                Not set
+                {% trans "Not set" %}
             {% endif %}
         </p>
 
         <p>
-            <strong>Priority:</strong>
+            <strong>{% trans "Priority" %}:</strong>
             {{ task.get_priority_display }}
         </p>
 
         <p>
-            <strong>Status:</strong>
+            <strong>{% trans "Status" %}:</strong>
             {% if task.is_completed %}
-                Completed
+                {% trans "Completed" %}
             {% else %}
-                Incomplete
+                {% trans "Incomplete" %}
             {% endif %}
         </p>
 
         <p>
-            <strong>Contact:</strong>
+            <strong>{% trans "Contact" %}:</strong>
             {% if task.contact %}
                 {{ task.contact }}
             {% else %}
-                Not assigned
+                {% trans "Not assigned" %}
             {% endif %}
         </p>
 
         <p>
-            <strong>Deal:</strong>
+            <strong>{% trans "Deal" %}:</strong>
             {% if task.deal %}
                 {{ task.deal }}
             {% else %}
-                Not assigned
+                {% trans "Not assigned" %}
             {% endif %}
         </p>
 
         <p>
-            <strong>Created:</strong>
+            <strong>{% trans "Created" %}:</strong>
             {{ task.created_at|date:"M d, Y - H:i" }}
         </p>
 
         <p>
-            <strong>Last Updated:</strong>
+            <strong>{% trans "Last Updated" %}:</strong>
             {{ task.updated_at|date:"M d, Y - H:i" }}
         </p>
 
         <hr>
 
         <a href="{% url 'task_edit' task.id %}" class="btn-edit">
-            Edit Task
+            {% trans "Edit Task" %}
         </a>
     </section>
 
